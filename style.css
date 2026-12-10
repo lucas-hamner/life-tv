@@ -1,0 +1,44 @@
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none !important}
+html,body{height:100%}
+body{
+  background:radial-gradient(circle at 50% 35%,#454545 0%,#151515 55%,#0d0d0d 100%);
+  overflow:hidden;display:grid;place-items:center;font-family:system-ui,sans-serif;
+}
+
+.stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;container-type:inline-size}
+
+/* heartrate monitor template */
+.line{position:absolute;z-index:0;left:-100vw;width:300vw;top:48.15%;height:2px;background:#e01b1b;box-shadow:0 0 8px rgba(255,0,0,.6)}
+
+/* tv glow */
+.glow{position:absolute;z-index:1;left:27.1%;top:89.8%;width:47.4%;height:10.2%;
+  background:linear-gradient(#dcdcdc,#fff);clip-path:polygon(8% 0,92% 0,100% 100%,0 100%)}
+
+.tv{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;user-select:none}
+
+/* tv screen */
+.screen{position:absolute;z-index:3;left:33.1%;top:25.2%;width:33.7%;height:44.4%;
+  background:#000;border-radius:3.2% / 4.5%;overflow:hidden}
+.screen:not(.on) > *{visibility:hidden}
+#static,#picture{position:absolute;inset:0;width:100%;height:100%}
+#static{image-rendering:pixelated}
+#picture{object-fit:cover;background:#fff}
+#endcard{position:absolute;inset:0;display:grid;place-items:center;background:#000;color:#fff;
+  font-size:2.2cqw;text-align:center;padding:5%}
+#osd{position:absolute;left:3.5%;bottom:5%;color:#fff;font-weight:700;font-size:2.8cqw;
+  -webkit-text-stroke:.45cqw #000;paint-order:stroke fill}
+
+/* scanlines + vignette effect */
+.screen::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(to bottom,rgba(0,0,0,.12) 0 1px,transparent 1px 3px);
+  box-shadow:inset 0 0 6cqw rgba(0,0,0,.45)}
+
+/* tv buttons */
+.hit{position:absolute;z-index:4;transform:translate(-50%,-50%);aspect-ratio:1;border:0;
+  border-radius:50%;background:transparent;cursor:pointer}
+.hit:hover{background:rgba(255,255,255,.2)}
+.hit:focus-visible{outline:2px solid #fff}
+.power{left:34.2%;top:82.9%;width:3.2%}
+.prev {left:45.9%;top:83.4%;width:1.5%}
+.next {left:44.5%;top:83.4%;width:1.5%}

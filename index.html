@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Life TV</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="stage" id="stage">
+    <div class="line"></div>
+    <div class="glow"></div>
+    <img class="tv" src="images/tv.png" alt="An old CRT television">
+
+    <div class="screen" id="screen">
+      <canvas id="static" width="160" height="120" hidden></canvas>
+      <img id="picture" alt="" hidden>
+      <div id="endcard" hidden><p>Stay Here</p></div>
+      <div id="osd"></div>
+    </div>
+
+    <button class="hit power" id="btn-power" aria-label="Power"></button>
+    <button class="hit prev"  id="btn-prev"  aria-label="Previous channel"></button>
+    <button class="hit next"  id="btn-next"  aria-label="Next channel"></button>
+
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
