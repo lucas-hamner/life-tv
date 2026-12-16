@@ -55,7 +55,6 @@ body{
   -webkit-text-stroke:.45cqw #000;paint-order:stroke fill}
 .vol{position:absolute;z-index:5;left:34.8%;top:27.5%;pointer-events:none;
   color:#7cfc00;font:700 2cqw monospace;text-shadow:0 0 .4cqw #000}
-  text-shadow:0 0 .4cqw #000}
 @media (orientation:portrait){
   body::before{content:"Rotate your device 🔄";position:fixed;inset:0;z-index:99;display:grid;
     place-items:center;background:#111;color:#bbb;font-size:5vw}
